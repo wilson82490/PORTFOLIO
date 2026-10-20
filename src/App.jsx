@@ -1,51 +1,54 @@
 import { useEffect, useMemo, useState } from "react";
 
-const skills = ["React", "TypeScript", "Node.js", "Design Systems", "Web Performance", "SEO"];
+const skills = ["React", "Node.js", "Express", "JavaScript"];
 
 const projects = [
   {
-    title: "Checkout Atlas",
-    year: "2026",
+    title: "Tienda de Vinilos",
+    year: "2025",
     kind: "Fullstack",
     summary:
-      "Arquitectura de checkout modular para ecommerce con pagos en un paso, fallback offline y analitica por evento.",
-    stack: ["React", "Node", "PostgreSQL"],
-    impact: "+37% conversion mobile"
+      "Catálogo de vinilos con experiencia de compra clara, filtros, detalle de producto y una arquitectura frontend/backend coordinada.",
+    stack: ["React", "Node", "Express", "CSS"],
+    impact: "Catálogo completo",
+    link: "https://stupendous-souffle-aca0cc.netlify.app/vinilos"
   },
   {
-    title: "Signal Ops Dashboard",
-    year: "2026",
+    title: "Dashboard de ventas",
+    year: "2025",
     kind: "Frontend",
     summary:
-      "Panel operacional con datos streaming, alertas de latencia y visualizaciones para equipos de soporte 24/7.",
-    stack: ["React", "TypeScript", "WebSocket"],
-    impact: "-43% tiempo de diagnostico"
+      "Panel para visualizar métricas clave, ventas y comportamiento del cliente con una interfaz limpia y funcional.",
+    stack: ["React", "Charts", "UX"],
+    impact: "UX enfocada en datos"
   },
   {
-    title: "Luma Booking Engine",
-    year: "2025",
+    title: "Marketplace de productos",
+    year: "2024",
     kind: "Fullstack",
     summary:
-      "Motor de reservas con calendario inteligente, validaciones de negocio y embudo de pago optimizado para mobile.",
-    stack: ["React", "Express", "Stripe"],
-    impact: "+61% reservas finalizadas"
+      "Solución de ecommerce con flujo de compra simple, visualización de catálogo y estructura escalable para crecimiento.",
+    stack: ["React", "Node", "API"],
+    impact: "Arquitectura escalable"
+  }
+];
+
+const githubLinks = [
+  {
+    label: "Backend",
+    url: "https://github.com/wilson82490/backend-proyecto-tienda-de-vinilos-vincenzo2"
   },
   {
-    title: "Core Vitals Sprint",
-    year: "2025",
-    kind: "Performance",
-    summary:
-      "Refactor frontend para reducir bloqueos de render, eliminar JS no critico y subir Lighthouse en pages clave.",
-    stack: ["Vite", "Code Splitting", "Caching"],
-    impact: "100/100 performance"
+    label: "Frontend",
+    url: "https://github.com/wilson82490/frontend-proyecto-tienda-de-vinilos-vincenzo2"
   }
 ];
 
 const services = [
-  "Frontend a medida para SaaS y productos digitales",
-  "Auditoria y mejora de performance (Core Web Vitals)",
-  "Integracion API y arquitectura escalable de componentes",
-  "Diseño y construccion de design systems"
+  "Desarrollo frontend claro y usable",
+  "Integración de APIs y lógica de negocio",
+  "Diseño de interfaces funcionales y modernas",
+  "Optimización de experiencia de compra y navegación"
 ];
 
 const terminalViews = [
@@ -54,31 +57,31 @@ const terminalViews = [
     lines: [
       "nombre: vincenzo",
       "rol: web developer",
-      "base: remote / eu",
-      "foco: producto, rendimiento y DX"
+      "base: argentina",
+      "foco: UX, producto y performance"
     ]
   },
   {
     label: "stack",
     lines: [
-      "frontend: react, typescript, css architecture",
-      "backend: node, express, sql",
-      "tooling: vite, git, ci/cd",
-      "testing: vitest, playwright"
+      "frontend: react, javascript, css",
+      "backend: node, express, api",
+      "tooling: vite, git, github",
+      "objetivo: productos utiles y claros"
     ]
   },
   {
     label: "contact",
     lines: [
-      "email: tuemail@correo.com",
-      "github: github.com/tuusuario",
-      "linkedin: linkedin.com/in/tuusuario",
-      "status: available for new projects"
+      "email: vincenzo.acconcia@gmail.com",
+      "github: github.com/wilson82490",
+      "portfolio: tienda de vinilos",
+      "status: disponible para nuevos proyectos"
     ]
   }
 ];
 
-const words = ["interfaces premium", "productos rapidos", "experiencias robustas"];
+const words = ["sitios simples", "experiencias claras", "productos útiles"];
 
 function App() {
   const [activeKind, setActiveKind] = useState("Todos");
@@ -133,11 +136,12 @@ function App() {
 
       <header className="site-header">
         <a href="#inicio" className="brand">
-          VC.dev
+          VA
         </a>
         <nav>
-          <a href="#proyectos">Work</a>
-          <a href="#servicios">Servicios</a>
+          <a href="#inicio">Inicio</a>
+          <a href="#proyectos">Portfolio</a>
+          <a href="#github">GitHub</a>
           <a href="#contacto">Contacto</a>
         </nav>
       </header>
@@ -145,23 +149,24 @@ function App() {
       <main>
         <section id="inicio" className="hero section reveal">
           <div className="hero-copy">
-            <p className="kicker">Senior Web Developer</p>
+            <p className="kicker">Full-Stack Developer</p>
             <h1>
-              Construyo <span>{typed}</span>
+              Diseño <span>{typed}</span>
               <span className="caret" aria-hidden="true">
                 |
               </span>
             </h1>
             <p className="lead">
-              Desarrollo experiencias web con enfoque de producto: arquitectura limpia, rendimiento
-              real y una interfaz que proyecta valor desde la primera pantalla.
+              Soy Vincenzo, desarrollador web enfocado en crear experiencias digitales limpias,
+              funcionales y con una fuerte intención de negocio. Trabajo en interfaces claras,
+              arquitectura sólida y soluciones que se sienten profesionales desde la primera vista.
             </p>
             <div className="hero-cta">
               <a href="#proyectos" className="btn btn-primary">
-                Ver case studies
+                Ver portfolio
               </a>
-              <a href="#contacto" className="btn btn-secondary">
-                Solicitar propuesta
+              <a href="#github" className="btn btn-secondary">
+                Repositorios
               </a>
             </div>
             <ul className="skills" aria-label="Habilidades principales">
@@ -176,7 +181,7 @@ function App() {
               <span />
               <span />
               <span />
-              <p>dev-terminal</p>
+              <p>profile</p>
             </div>
             <div className="terminal-tabs">
               {terminalViews.map((tab) => (
@@ -202,12 +207,12 @@ function App() {
 
         <section id="proyectos" className="section reveal">
           <div className="section-head">
-            <p className="kicker">Selected Work</p>
-            <h2>Proyectos con impacto de negocio</h2>
+            <p className="kicker">Portfolio</p>
+            <h2>Proyectos seleccionados</h2>
           </div>
 
           <div className="filters" role="tablist" aria-label="Filtro de proyectos">
-            {["Todos", "Frontend", "Fullstack", "Performance"].map((kind) => (
+            {["Todos", "Frontend", "Fullstack"].map((kind) => (
               <button
                 key={kind}
                 className={kind === activeKind ? "chip active" : "chip"}
@@ -235,6 +240,11 @@ function App() {
                 <div className="meta">
                   <strong>{project.impact}</strong>
                 </div>
+                {project.link ? (
+                  <a className="project-link" href={project.link} target="_blank" rel="noreferrer">
+                    Ver proyecto
+                  </a>
+                ) : null}
               </article>
             ))}
           </div>
@@ -243,7 +253,7 @@ function App() {
         <section id="servicios" className="section services-wrap reveal">
           <div className="section-head">
             <p className="kicker">Servicios</p>
-            <h2>Construido para escalar</h2>
+            <h2>Enfoque práctico</h2>
           </div>
           <div className="services-panel">
             {services.map((service) => (
@@ -252,19 +262,34 @@ function App() {
           </div>
         </section>
 
+        <section id="github" className="section github reveal">
+          <div className="section-head">
+            <p className="kicker">GitHub</p>
+            <h2>Repositorios</h2>
+          </div>
+          <div className="github-list">
+            {githubLinks.map((repo) => (
+              <a key={repo.label} href={repo.url} target="_blank" rel="noreferrer" className="github-link">
+                <span>{repo.label}</span>
+                <small>{repo.url.replace("https://github.com/", "")}</small>
+              </a>
+            ))}
+          </div>
+        </section>
+
         <section id="contacto" className="section contact reveal">
           <p className="kicker">Contacto</p>
-          <h2>Hablemos de tu proximo lanzamiento</h2>
+          <h2>Hablemos de tu próximo proyecto</h2>
           <p>
-            Si tienes un producto que necesita mejor UX, mejor performance o una base frontend mas
-            robusta, puedo ayudarte a diseñar y construirlo.
+            Estoy disponible para colaborar en productos digitales que necesiten mejor experiencia,
+            mayor claridad y una ejecución sólida desde el frontend hasta la lógica de negocio.
           </p>
           <div className="contact-actions">
-            <a className="btn btn-primary" href="mailto:tuemail@correo.com">
+            <a className="btn btn-primary" href="mailto:vincenzo.acconcia@gmail.com">
               Enviar email
             </a>
-            <a className="btn btn-secondary" href="https://github.com" target="_blank" rel="noreferrer">
-              Ver GitHub
+            <a className="btn btn-secondary" href="https://github.com/wilson82490" target="_blank" rel="noreferrer">
+              GitHub
             </a>
           </div>
         </section>
