@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-const skills = ["React", "Node.js", "Express", "JavaScript"];
+const skills = ["React", "Node.js", "Express", "JavaScript", "API REST"];
 
 const projects = [
   {
@@ -151,15 +151,15 @@ function App() {
           <div className="hero-copy">
             <p className="kicker">Full-Stack Developer</p>
             <h1>
-              Diseño <span>{typed}</span>
+              Creo <span>{typed}</span>
               <span className="caret" aria-hidden="true">
                 |
               </span>
             </h1>
             <p className="lead">
-              Soy Vincenzo, desarrollador web enfocado en crear experiencias digitales limpias,
-              funcionales y con una fuerte intención de negocio. Trabajo en interfaces claras,
-              arquitectura sólida y soluciones que se sienten profesionales desde la primera vista.
+              Soy Vincenzo, desarrollador web enfocado en construir experiencias digitales limpias,
+              funcionales y con una fuerte intención de negocio. Trabajo con interfaz, producto y
+              arquitectura para que cada proyecto se vea profesional desde el primer clic.
             </p>
             <div className="hero-cta">
               <a href="#proyectos" className="btn btn-primary">
