@@ -116,7 +116,7 @@ function App() {
       }
     };
 
-    const intervalId = setInterval(tick, 95);
+    const intervalId = setInterval(tick, 280);
     return () => clearInterval(intervalId);
   }, []);
 
@@ -285,8 +285,11 @@ function App() {
             mayor claridad y una ejecución sólida desde el frontend hasta la lógica de negocio.
           </p>
           <div className="contact-actions">
-            <a className="btn btn-primary" href="mailto:vincenzo.acconcia@gmail.com">
-              Enviar email
+            <a className="btn btn-primary" href="mailto:viacc1720@gmail.com">
+              viacc1720@gmail.com
+            </a>
+            <a className="btn btn-secondary" href="tel:634420264">
+              634420264
             </a>
             <a className="btn btn-secondary" href="https://github.com/wilson82490" target="_blank" rel="noreferrer">
               GitHub
