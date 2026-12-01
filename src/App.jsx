@@ -55,10 +55,10 @@ const terminalViews = [
   {
     label: "about",
     lines: [
-      "nombre: vincenzo",
+      "nombre: Vincenzo Acconcia",
       "rol: web developer",
-      "base: argentina",
-      "foco: UX, producto y performance"
+      "base: Barcelona",
+      "foco: producto y performance"
     ]
   },
   {
