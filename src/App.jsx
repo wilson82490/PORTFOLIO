@@ -4,6 +4,14 @@ const skills = ["React", "Node.js", "Express", "JavaScript", "API REST"];
 
 const projects = [
   {
+    title: "PetMat",
+    kind: "Web",
+    summary:
+      "Plataforma educativa para niños de primaria con ejercicios de matemáticas, exploradores interactivos, juegos y una mascota que crece con cada actividad.",
+    impact: "Aprendizaje interactivo",
+    link: "https://www.petmat.app/en"
+  },
+  {
     title: "Tienda de Vinilos",
     year: "2025",
     kind: "Fullstack",
@@ -75,7 +83,10 @@ const terminalViews = [
     lines: [
       "email: vincenzo.acconcia@gmail.com",
       "github: github.com/wilson82490",
-      "portfolio: tienda de vinilos",
+      {
+        label: "linkedin",
+        url: "https://www.linkedin.com/in/vincenzo-acconcia"
+      },
       "status: disponible para nuevos proyectos"
     ]
   }
@@ -141,7 +152,9 @@ function App() {
         <nav>
           <a href="#inicio">Inicio</a>
           <a href="#proyectos">Portfolio</a>
-          <a href="#github">GitHub</a>
+          <a href="https://github.com/wilson82490" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
           <a href="#contacto">Contacto</a>
         </nav>
       </header>
@@ -165,7 +178,12 @@ function App() {
               <a href="#proyectos" className="btn btn-primary">
                 Ver portfolio
               </a>
-              <a href="#github" className="btn btn-secondary">
+              <a
+                href="https://github.com/wilson82490?tab=repositories"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-secondary"
+              >
                 Repositorios
               </a>
             </div>
@@ -198,9 +216,18 @@ function App() {
               <p>
                 <span className="prompt">$</span> profile --{terminalContent.label}
               </p>
-              {terminalContent.lines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
+              {terminalContent.lines.map((line) =>
+                typeof line === "string" ? (
+                  <p key={line}>{line}</p>
+                ) : (
+                  <p key={line.label}>
+                    {line.label}:{" "}
+                    <a href={line.url} target="_blank" rel="noreferrer">
+                      {line.url.replace("https://", "")}
+                    </a>
+                  </p>
+                )
+              )}
             </div>
           </aside>
         </section>
@@ -212,7 +239,7 @@ function App() {
           </div>
 
           <div className="filters" role="tablist" aria-label="Filtro de proyectos">
-            {["Todos", "Frontend", "Fullstack"].map((kind) => (
+            {["Todos", "Frontend", "Fullstack", "Web"].map((kind) => (
               <button
                 key={kind}
                 className={kind === activeKind ? "chip active" : "chip"}
@@ -228,15 +255,17 @@ function App() {
               <article className="card" key={project.title}>
                 <div className="card-head">
                   <p>{project.kind}</p>
-                  <span>{project.year}</span>
+                  {project.year && <span>{project.year}</span>}
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.summary}</p>
-                <ul className="stack-list" aria-label={`Stack de ${project.title}`}>
-                  {project.stack.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                {project.stack && (
+                  <ul className="stack-list" aria-label={`Stack de ${project.title}`}>
+                    {project.stack.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
                 <div className="meta">
                   <strong>{project.impact}</strong>
                 </div>
