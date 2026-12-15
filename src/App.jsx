@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 
 const skills = ["React", "Node.js", "Express", "JavaScript", "API REST"];
 
@@ -82,10 +83,15 @@ const terminalViews = [
     label: "contact",
     lines: [
       "email: vincenzo.acconcia@gmail.com",
-      "github: github.com/wilson82490",
+      {
+        label: "github",
+        url: "https://github.com/wilson82490",
+        icon: faGithub
+      },
       {
         label: "linkedin",
-        url: "https://www.linkedin.com/in/vincenzo-acconcia"
+        url: "https://www.linkedin.com/in/vincenzo-acconcia",
+        icon: faLinkedin
       },
       "status: disponible para nuevos proyectos"
     ]
@@ -93,6 +99,16 @@ const terminalViews = [
 ];
 
 const words = ["sitios simples", "experiencias claras", "productos útiles"];
+
+function BrandIcon({ icon }) {
+  const [width, height, , , path] = icon.icon;
+
+  return (
+    <svg className="brand-icon" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <path fill="currentColor" d={path} />
+    </svg>
+  );
+}
 
 function App() {
   const [activeKind, setActiveKind] = useState("Todos");
@@ -153,6 +169,7 @@ function App() {
           <a href="#inicio">Inicio</a>
           <a href="#proyectos">Portfolio</a>
           <a href="https://github.com/wilson82490" target="_blank" rel="noreferrer">
+            <BrandIcon icon={faGithub} />
             GitHub
           </a>
           <a href="#contacto">Contacto</a>
@@ -184,6 +201,7 @@ function App() {
                 rel="noreferrer"
                 className="btn btn-secondary"
               >
+                <BrandIcon icon={faGithub} />
                 Repositorios
               </a>
             </div>
@@ -223,6 +241,7 @@ function App() {
                   <p key={line.label}>
                     {line.label}:{" "}
                     <a href={line.url} target="_blank" rel="noreferrer">
+                      <BrandIcon icon={line.icon} />
                       {line.url.replace("https://", "")}
                     </a>
                   </p>
@@ -299,7 +318,10 @@ function App() {
           <div className="github-list">
             {githubLinks.map((repo) => (
               <a key={repo.label} href={repo.url} target="_blank" rel="noreferrer" className="github-link">
-                <span>{repo.label}</span>
+                <span>
+                  <BrandIcon icon={faGithub} />
+                  {repo.label}
+                </span>
                 <small>{repo.url.replace("https://github.com/", "")}</small>
               </a>
             ))}
@@ -320,8 +342,9 @@ function App() {
             <a className="btn btn-secondary" href="tel:634420264">
               634420264
             </a>
-            <a className="btn btn-secondary" href="https://github.com/wilson82490" target="_blank" rel="noreferrer">
-              GitHub
+            <a className="btn btn-secondary" href="https://www.linkedin.com/in/vincenzo-acconcia" target="_blank" rel="noreferrer">
+              <BrandIcon icon={faLinkedin} />
+              LinkedIn
             </a>
           </div>
         </section>

@@ -12,3 +12,5 @@ npm run dev
 ```
 
 Los cambios enviados a `main` o `dev` se publican automáticamente en GitHub Pages.
+
+Iconos de marcas de [Font Awesome](https://fontawesome.com/), bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

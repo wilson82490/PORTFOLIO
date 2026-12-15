@@ -41,6 +41,13 @@ a {
   color: inherit;
 }
 
+.brand-icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.1em;
+}
+
 main {
   width: min(1120px, 92%);
   margin: 0 auto;
@@ -289,6 +296,10 @@ nav a:hover {
 .terminal-body p {
   margin: 0.38rem 0;
   color: #1d1d1d;
+}
+
+.terminal-body a {
+  overflow-wrap: anywhere;
 }
 
 .prompt {
