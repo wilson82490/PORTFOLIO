@@ -13,6 +13,14 @@ const projects = [
     link: "https://www.petmat.app/en"
   },
   {
+    title: "StageSpot",
+    kind: "Web",
+    summary:
+      "Plataforma para reservar por horas salas de ensayo, galerías y pequeños teatros.",
+    impact: "Reserva de espacios",
+    link: "https://stagespot-two.vercel.app/"
+  },
+  {
     title: "Tienda de Vinilos",
     year: "2025",
     kind: "Fullstack",
